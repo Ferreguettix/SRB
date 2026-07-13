@@ -1,0 +1,24 @@
+{
+  "short_name": "Surubão PWA",
+  "name": "Surubão PWA - A Resenha Oficial",
+  "description": "Aplicativo oficial do grupo mais digno da internet. Rolês, memes, enquetes e zoeira organizada.",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "./index.html",
+  "background_color": "#000000",
+  "theme_color": "#8B5CF6",
+  "display": "standalone",
+  "orientation": "portrait"
+}
