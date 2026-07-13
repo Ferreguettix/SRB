@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Surubão PWA</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#8B5CF6">
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    body {
+      background-color: #000000;
+      color: #ffffff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    .login-container {
+      width: 100%;
+      max-width: 360px;
+      text-align: center;
+      background: #111827;
+      padding: 30px 24px;
+      border-radius: 16px;
+      border: 1px solid #8B5CF6;
+      box-shadow: 0 0 20px rgba(139, 92, 246, 0.2);
+    }
+    .emoji {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+    h2 {
+      font-size: 1.25rem;
+      margin-bottom: 24px;
+      color: #f3f4f6;
+      font-weight: 500;
+    }
+    .input-group {
+      margin-bottom: 16px;
+      text-align: left;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: #a7f3d0; /* Muted color or purple placeholder tint */
+      color: #8B5CF6;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      background: #000000;
+      border: 1px solid #4B5563;
+      border-radius: 8px;
+      color: white;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    input:focus {
+      outline: none;
+      border-color: #8B5CF6;
+    }
+    button {
+      width: 100%;
+      padding: 14px;
+      background: #EF4444;
+      border: none;
+      border-radius: 8px;
+      color: white;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.2s, transform 0.1s;
+    }
+    button:active {
+      transform: scale(0.98);
+      background: #DC2626;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="login-container">
+    <div class="emoji">😂</div>
+    <h2>“Verificando se você é digno do Surubão...”</h2>
+    
+    <form onsubmit="event.preventDefault(); alert('Acessando a resenha...');">
+      <div class="input-group">
+        <label for="username">Usuário</label>
+        <input type="text" id="username" placeholder="Digite seu usuário" required>
+      </div>
+      
+      <div class="input-group">
+        <label for="password">Senha</label>
+        <input type="password" id="password" placeholder="••••••••" required>
+      </div>
+      
+      <button type="submit">Entrar na resenha</button>
+    </form>
+  </div>
+
+  <script>
+    // Register the Service Worker for PWA capabilities
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./service-worker.js')
+          .then(reg => console.log('Service Worker ativo!', reg))
+          .catch(err => console.log('Erro ao registrar SW:', err));
+      });
+    }
+  </script>
+</body>
+</html>
